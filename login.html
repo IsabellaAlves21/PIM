@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+
+    <h2>Login</h2>
+
+    <!-- Tipo de usuário (RF01 + RF04) -->
+    <label>Tipo:</label><br>
+    <select id="tipo">
+        <option value="cliente">Cliente</option>
+        <option value="funcionario">Funcionário</option>
+    </select><br><br>
+
+    <!-- Nome (RF02) -->
+    <label>Nome:</label><br>
+    <input type="text" placeholder="Digite seu nome"><br><br>
+
+    <!-- Senha -->
+    <label>Senha:</label><br>
+    <input type="password" placeholder="Digite sua senha"><br><br>
+
+    <!-- Código funcionário (RF03) -->
+    <div id="campoCodigo" style="display:none;">
+        <label>Código do funcionário:</label><br>
+        <input type="text" placeholder="Digite o código"><br><br>
+    </div>
+
+    <button onclick="entrar()">Entrar</button>
+
+    <p><a href="cadastro.html">Cadastrar</a></p>
+
+    <script>
+        const tipo = document.getElementById("tipo");
+        const campoCodigo = document.getElementById("campoCodigo");
+
+        tipo.addEventListener("change", function() {
+            if (tipo.value === "funcionario") {
+                campoCodigo.style.display = "block";
+            } else {
+                campoCodigo.style.display = "none";
+            }
+        });
+
+        function entrar() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

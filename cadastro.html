@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+</head>
+<body>
+
+    <h2>Cadastro</h2>
+
+    <!-- Tipo (RF01) -->
+    <label>Tipo:</label><br>
+    <select id="tipo">
+        <option value="cliente">Cliente</option>
+        <option value="funcionario">Funcionário</option>
+    </select><br><br>
+
+    <!-- Nome -->
+    <label>Nome:</label><br>
+    <input type="text" placeholder="Digite seu nome"><br><br>
+
+    <!-- Telefone (RF02) -->
+    <label>Telefone:</label><br>
+    <input type="text" placeholder="Digite seu telefone"><br><br>
+
+    <!-- Senha -->
+    <label>Senha:</label><br>
+    <input type="password" placeholder="Digite sua senha"><br><br>
+
+    <!-- Código funcionário -->
+    <div id="campoCodigo" style="display:none;">
+        <label>Código do funcionário:</label><br>
+        <input type="text" placeholder="Digite o código"><br><br>
+    </div>
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <p><a href="login.html">Voltar para login</a></p>
+
+    <script>
+        const tipo = document.getElementById("tipo");
+        const campoCodigo = document.getElementById("campoCodigo");
+
+        tipo.addEventListener("change", function() {
+            if (tipo.value === "funcionario") {
+                campoCodigo.style.display = "block";
+            } else {
+                campoCodigo.style.display = "none";
+            }
+        });
+
+        function cadastrar() {
+            alert("Cadastro realizado!");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>
